@@ -10,7 +10,7 @@ from typing import Iterable
 
 
 SOURCE = Path("rule.html")
-OUTPUT = Path("docs/accessibility-rules")
+OUTPUT = Path(".")
 GENERATED = "<!-- Generated from rule.html by extract-accessibility-rules.py -->"
 
 VOID_TAGS = {
@@ -562,11 +562,18 @@ def write_readme(guidelines: list[Guideline], codes: list[RuleCode]) -> None:
 
 def write_skill(guidelines: list[Guideline], codes: list[RuleCode]) -> None:
     criteria = [criterion for guideline in guidelines for criterion in guideline.criteria]
-    content = f"""# 網站無障礙標章規範處理 Skill
+    content = f"""---
+name: accessibility-rules
+description: Use when preparing, auditing, organizing, or documenting a Taiwan website accessibility badge application from rule.html, including accessibility guidelines, success criteria, detection codes, audit evaluation codes, official detail pages, and evidence checklists.
+metadata:
+  short-description: Taiwan web accessibility badge rules
+---
+
+# 網站無障礙標章規範處理 Skill
 
 ## 使用時機
 
-當需要依 `rule.html` 整理、檢查或準備網站無障礙標章申請資料時，使用本資料夾。
+當需要依 `rule.html` 整理、檢查、稽核或準備網站無障礙標章申請資料時，使用本資料夾。
 
 ## 工作流程
 
@@ -590,7 +597,7 @@ def write_skill(guidelines: list[Guideline], codes: list[RuleCode]) -> None:
 - 官方 Detail 頁可能有空欄位、省略欄位、多段範例或官方文字差異。
 - 一般 `curl` 與 Chrome headless 目前會被官方站 Cloudflare 驗證頁擋住；需用可讀取頁面的瀏覽工具或人工開頁補齊細節。
 """
-    write_file(OUTPUT / "SKILL.md", content)
+    (OUTPUT / "SKILL.md").write_text(content, encoding="utf-8")
 
 
 def write_guidelines(guidelines: list[Guideline]) -> None:

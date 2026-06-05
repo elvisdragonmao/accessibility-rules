@@ -1,10 +1,15 @@
-<!-- Generated from rule.html by extract-accessibility-rules.py -->
+---
+name: accessibility-rules
+description: Use when preparing, auditing, organizing, or documenting a Taiwan website accessibility badge application from rule.html, including accessibility guidelines, success criteria, detection codes, audit evaluation codes, official detail pages, and evidence checklists.
+metadata:
+  short-description: Taiwan web accessibility badge rules
+---
 
 # 網站無障礙標章規範處理 Skill
 
 ## 使用時機
 
-當需要依 `rule.html` 整理、檢查或準備網站無障礙標章申請資料時，使用本資料夾。
+當需要依 `rule.html` 整理、檢查、稽核或準備網站無障礙標章申請資料時，使用本資料夾。
 
 ## 工作流程
 
